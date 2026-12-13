@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יעלימוד</title>
+<style>
+:root{--pink:#ffd9ec;--purple:#d9c8ff;--blue:#c9edff;--ink:#59466f;--deep:#8e68bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,"Noto Sans Hebrew",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f8,#f1eaff 55%,#e7f8ff);display:flex;align-items:center;justify-content:center;padding:18px}
+.app{width:min(900px,100%);min-height:610px;background:#ffffffd9;border:3px solid white;border-radius:30px;box-shadow:0 18px 55px #9b78b533;padding:clamp(18px,4vw,38px);position:relative;overflow:hidden}
+.spark{position:absolute;font-size:25px;opacity:.65}.s1{top:22px;left:28px}.s2{top:95px;right:25px}.s3{bottom:30px;left:40px}
+header{text-align:center;margin-bottom:22px}
+h1{font-size:clamp(2.5rem,8vw,4.6rem);margin:8px 0;color:#a66fbd;text-shadow:2px 3px 0 #fce0f0}
+.sub{font-size:1.15rem;color:#8a77a5}
+.screen{display:none;text-align:center;animation:pop .35s ease}.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(1.6rem,5vw,2.3rem);margin:12px 0}
+p{font-size:1.15rem;line-height:1.65}
+button{border:0;border-radius:18px;padding:14px 23px;font-size:1.08rem;font-weight:700;cursor:pointer;color:#59466f;background:linear-gradient(135deg,#ffd5eb,#d9c8ff);box-shadow:0 5px 0 #c3a7df;transition:transform .12s;margin:7px}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #c3a7df}
+button.secondary{background:linear-gradient(135deg,#d8f2ff,#e5dcff);box-shadow:0 5px 0 #b5cfe3}
+button:focus-visible{outline:3px solid #7552a0;outline-offset:3px}
+.big{font-size:1.25rem;padding:17px 38px}
+.cards{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:25px auto;max-width:650px}
+.character{background:#fff;border:3px solid #eee2ff;border-radius:25px;padding:18px;width:min(245px,44%);min-width:140px;cursor:pointer;box-shadow:0 8px 22px #9b78b522}
+.character.selected{border-color:#b17bd1;background:#fff5fb;box-shadow:0 0 0 4px #f6d9ef}
+.face{font-size:5rem;line-height:1.3;display:block}
+.character strong{font-size:1.25rem}
+.note{background:#fff4fa;border-radius:18px;padding:12px 18px;max-width:650px;margin:18px auto}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{display:inline-block;border-radius:999px;background:#f4eaff;padding:7px 14px;margin:4px;font-weight:bold}
+.footer{font-size:.9rem;color:#9989a8;margin-top:22px}
+@media(max-width:520px){.app{min-height:580px;padding:18px}.face{font-size:4rem}.character{padding:12px}.cards{gap:10px}}
+</style>
+</head>
+<body>
+<main class="app">
+<span class="spark s1">✨</span><span class="spark s2">💗</span><span class="spark s3">⭐</span>
+<header><h1>יעלימוד</h1><div class="sub">לומדים, משחקים ומצליחים!</div></header>
+
+<section class="screen active" id="home">
+<div style="font-size:4.5rem;margin:12px">☁️ 🌈 ⭐</div>
+<h2>ברוכה הבאה לעולם של יעלימוד!</h2>
+<p>כאן לומדים, מגלים דברים חדשים ונהנים בדרך.</p>
+<button class="big" onclick="go('choose')">🎀 התחלה</button>
+<div class="footer">משחק למידה קטן ומלא קסם</div>
+</section>
+
+<section class="screen" id="choose">
+<h2>מי תצטרף אלייך עכשיו?</h2>
+<p>אפשר לבחור את קיל או את רידי בכל מסך.</p>
+<div class="cards">
+<div class="character" id="kil" onclick="pick('קיל')"><span class="face">🩵👾</span><strong>קיל</strong><p>מפלצת מתוקה ועדינה</p></div>
+<div class="character" id="ridi" onclick="pick('רידי')"><span class="face">🐨</span><strong>רידי</strong><p>קואלה חמודה ורגישה</p></div>
+</div>
+<div class="row"><button onclick="confirmCharacter()">זאת הדמות שלי! 💜</button></div>
+</section>
+
+<section class="screen" id="welcome">
+<div class="pill" id="welcomeTag">החברה שלך למשחק</div>
+<div class="face" id="welcomeFace" style="font-size:6rem;margin:10px">🩵👾</div>
+<h2 id="welcomeTitle">איזה כיף שאת כאן!</h2>
+<p id="welcomeText">אני כאן כדי ללמוד איתך ולעודד אותך.</p>
+<div class="row">
+<button onclick="speakCurrent()">🔊 לשמוע שוב</button>
+<button class="secondary" onclick="go('choose')">להחליף דמות</button>
+<button onclick="go('instructions')">ממשיכים ✨</button>
+</div>
+</section>
+
+<section class="screen" id="instructions">
+<div class="pill">השלב הראשון</div>
+<div class="face" id="instructionFace" style="font-size:5rem">🩵👾</div>
+<h2>מתחילים ללמוד ביחד!</h2>
+<div class="note">
+<p id="instructionText">בכל פעם נלמד משהו חדש. נתחיל באות א׳, נקשיב, נסתכל וננסה בעצמנו.</p>
+</div>
+<div class="row">
+<button onclick="speakInstructions()">🔊 לשמוע הוראות</button>
+<button class="secondary" onclick="go('choose')">לבחור דמות אחרת</button>
+<button onclick="go('welcome')">חזרה</button>
+</div>
+<div class="footer">זהו החלק הראשון של יעלימוד. את השלבים הבאים נוסיף לפי הרעיונות שלך.</div>
+</section>
+</main>
+<script>
+let selected='קיל';
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='welcome'||id==='instructions') updateCharacter();
+}
+function pick(name){
+ selected=name;
+ document.getElementById('kil').classList.toggle('selected',name==='קיל');
+ document.getElementById('ridi').classList.toggle('selected',name==='רידי');
+}
+function face(){return selected==='קיל'?'🩵👾':'🐨'}
+function confirmCharacter(){
+ updateCharacter();
+ document.getElementById('welcomeTitle').textContent=selected==='קיל'?'היי! אני קיל!':'היי! אני רידי!';
+ document.getElementById('welcomeText').textContent=selected==='קיל'?'איזה כיף שאת כאן! נלמד ביחד, לאט ובכיף.':'איזה כיף שבאת! אני כאן לעזור לך ולחגוג איתך כל הצלחה.';
+ go('welcome');
+ speakCurrent();
+}
+function updateCharacter(){
+ document.getElementById('welcomeFace').textContent=face();
+ document.getElementById('instructionFace').textContent=face();
+ document.getElementById('welcomeTag').textContent='החברה שלך למשחק: '+selected;
+ document.getElementById('instructionText').textContent=selected==='קיל'?'היי, זאת קיל! בכל פעם נלמד משהו חדש. נתחיל באות א׳, נקשיב, נסתכל וננסה בעצמנו.':'היי, זאת רידי! בכל פעם נגלה משהו חדש. נתחיל באות א׳, נקשיב, נסתכל וננסה בעצמנו.';
+}
+function say(text){
+ if(!('speechSynthesis' in window)){alert('הדפדפן הזה לא תומך בהקראה. אפשר לנסות לפתוח בכרום.');return;}
+ window.speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(text);msg.lang='he-IL';msg.rate=.88;msg.pitch=1.15;
+ window.speechSynthesis.speak(msg);
+}
+function speakCurrent(){say(selected==='קיל'?'היי! אני קיל! איזה כיף שאת כאן. נלמד ביחד, לאט ובכיף!':'היי! אני רידי! איזה כיף שבאת. אני כאן לעזור לך ולחגוג איתך כל הצלחה!');}
+function speakInstructions(){say(selected==='קיל'?'היי, זאת קיל! בכל פעם נלמד משהו חדש. נתחיל באות אלף. נקשיב, נסתכל וננסה בעצמנו.':'היי, זאת רידי! בכל פעם נגלה משהו חדש. נתחיל באות אלף. נקשיב, נסתכל וננסה בעצמנו.');}
+pick('קיל');
+</script>
+</body>
+</html>
